@@ -1,14 +1,31 @@
 Welcome to the mechanize wiki!
 
-h1.Using Nokogiri instead of Hpricot
+h1. Using Nokogiri instead of Hpricot
+
+Mechanize will be changing its HTML parser from Hpricot to "Nokogiri":http://github.com/tenderlove/nokogiri/tree/master.  You can check out how this will affect your current code now by setting the HTML parser on Mechanize.  What will this parser buy you?  A few important features:
+
+h3. Speed
+
+Nokogiri uses libxml to parse HTML and is much faster than Hpricot.
+
+h3. Better HTML recovery
+
+Nokogiri handles broken HTML better than Hpricot.
+
+h3. XPath and CSS searching
+
+Nokogiri correctly implements XPath queries and will even let you find by CSS selectors.  You can use selectors straight from Firebug or even your CSS files to find elements in your HTML.
+
+You can help by making the switch early and reporting any bugs you find.
+
+h2. How to make the switch early
 
 First install "nokogiri":http://github.com/tenderlove/nokogiri/tree/master.
 
 Then set the HTML parser to Nokogiri, and use Mechanize as normal:
 
 <pre>
-<code>
-require 'rubygems'
+<code>require 'rubygems'
 require 'nokogiri'
 require 'mechanize'
 
