@@ -1,1 +1,5 @@
 Welcome to the mechanize wiki!
+
+h1.Using Nokogiri instead of Hpricot
+
+First install nokogiri:http://github.com/tenderlove/nokogiri/tree/master
