@@ -37,3 +37,9 @@ agent.get('http://google.com/').links.each do |link|
 end
 </code>
 </pre>
+
+h2. The eternal EOFError in sysread
+
+First check the "FAQ":http://mechanize.rubyforge.org/mechanize/FAQ_rdoc.html. If that doesn't solve your problem maybe you are talking to an IIS server. When the response of that server is 'chunked' (as per header Transfer-Encoding) the number of bytes might not added up. That will lead to an EOFError.
+
+The solution? Unfortunately this error/bug should be solved in the Ruby Net::HTTP standard lib. Using Open4 with plain old cURL might do the trick.
