@@ -29,9 +29,9 @@ Then set the HTML parser to Nokogiri, and use Mechanize as normal:
 require 'nokogiri'
 require 'mechanize'
 
-WWW::Mechanize.html_parser = Nokogiri::HTML
+Mechanize.html_parser = Nokogiri::HTML
 
-agent = WWW::Mechanize.new
+agent = Mechanize.new
 agent.get('http://google.com/').links.each do |link|
   p link
 end
