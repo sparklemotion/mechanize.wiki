@@ -1,45 +1,5 @@
 Welcome to the mechanize wiki!
 
-h1. Using Nokogiri instead of Hpricot
+There is nothing notable to see here at this time.
 
-Mechanize will be changing its HTML parser from Hpricot to "Nokogiri":http://github.com/tenderlove/nokogiri/tree/master.  You can check out how this will affect your current code now by setting the HTML parser on Mechanize.  What will this parser buy you?  A few important features:
-
-h3. Speed
-
-Nokogiri uses libxml to parse HTML and is much faster than Hpricot.
-
-h3. Better HTML recovery
-
-Nokogiri handles broken HTML better than Hpricot.
-
-h3. XPath and CSS searching
-
-Nokogiri correctly implements XPath queries and will even let you find by CSS selectors.  You can use selectors straight from Firebug or even your CSS files to find elements in your HTML.
-
-You can help by making the switch early and reporting any bugs you find.
-
-h2. How to make the switch early
-
-First install "nokogiri":http://github.com/tenderlove/nokogiri/tree/master.
-
-Then set the HTML parser to Nokogiri, and use Mechanize as normal:
-
-<pre>
-<code>require 'rubygems'
-require 'nokogiri'
-require 'mechanize'
-
-Mechanize.html_parser = Nokogiri::HTML
-
-agent = Mechanize.new
-agent.get('http://google.com/').links.each do |link|
-  p link
-end
-</code>
-</pre>
-
-h2. The eternal EOFError in sysread
-
-First check the "FAQ":http://mechanize.rubyforge.org/mechanize/FAQ_rdoc.html. If that doesn't solve your problem maybe you are talking to an IIS server. When the response of that server is 'chunked' (as per header Transfer-Encoding) the number of bytes might not added up. That will lead to an EOFError.
-
-The solution? Unfortunately this error/bug should be solved in the Ruby Net::HTTP standard lib. Using Open4 with plain old cURL might do the trick.
+Perhaps you'd like to see the "documentation":http://mechanize.rubyforge.org/
