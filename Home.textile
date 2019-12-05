@@ -1,5 +1,0 @@
-Welcome to the mechanize wiki!
-
-There is nothing notable to see here at this time.
-
-Perhaps you'd like to see the "documentation":http://docs.seattlerb.org/mechanize/
